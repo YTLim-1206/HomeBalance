@@ -1,5 +1,5 @@
 # HomeBalance
-**A Python CLI application for managing household chores. **
+**A Python CLI application for managing household chores.**
 
 ## Video Demo: 
 [Watch the HomeBalance Demo](YOUR_VIDEO_LINK_HERE)
