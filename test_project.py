@@ -177,24 +177,32 @@ def test_view_chore(tmp_path, capsys):
     assert "Overdue" in captured.out
     assert "Due today" in captured.out
 
-def test_view_member_progress(tmp_path, capsys, monkeypatch): 
+def test_view_member_progress(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(tmp_path)
     filename = tmp_path / "Members.csv"
     filename_2 = tmp_path / "CreditHistory.csv"
+
+    today = datetime.today().strftime("%Y-%m-%d")
 
     filename.write_text("id,name,total_credits,monthly_target\n")
     view_member_progress()
     captured = capsys.readouterr()
     assert "No member found. " in captured.out
 
-    filename_2.write_text("member,chore,completion_date,credits\n"
-                        "001: Patrick,Dishes,2026-11-05,7\n"
-                        "002: Jane,Laundry,2026-11-05,0\n"
-                        "003: Lisbon,Mopping,2026-11-05,9\n")
-    filename.write_text("id,name,total_credits,monthly_target\n"
-                        "001,Patrick,7,14\n"
-                        "002,Jane,0,9\n"
-                        "003,Lisbon,9,10\n")
+    filename_2.write_text(
+        "member,chore,completion_date,credits\n"
+        f"001: Patrick,Dishes,{today},7\n"
+        f"002: Jane,Laundry,{today},0\n"
+        f"003: Lisbon,Mopping,{today},9\n"
+    )
+
+    filename.write_text(
+        "id,name,total_credits,monthly_target\n"
+        "001,Patrick,7,14\n"
+        "002,Jane,0,9\n"
+        "003,Lisbon,9,10\n"
+    )
+
     view_member_progress()
     captured = capsys.readouterr()
     assert "progress" in captured.out
