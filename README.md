@@ -2,7 +2,7 @@
 **A Python CLI application for managing household chores.**
 
 ## Video Demo: 
-[Watch the HomeBalance Demo](YOUR_VIDEO_LINK_HERE)
+[Watch the HomeBalance Demo](https://youtu.be/WoWUUcKlEPU)
 
 ## Project Overview
 Traditional chore checklists track whether tasks have been completed, but they do not necessarily reflect how household responsibilities are distributed.
